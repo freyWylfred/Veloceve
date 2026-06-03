@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+*.userprefs
+
+# Visual Studio
+.vs/
+*.vsidx
+*.lock.json
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Secrets — keep config.ini local; commit config.ini.sample instead
+**/config.ini
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp

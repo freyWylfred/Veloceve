@@ -1,0 +1,88 @@
+; Configuration for Veloceve.
+; Copy this file to "config.ini" next to the application executable
+; and fill in the values for your environment. config.ini is excluded
+; from version control via .gitignore so secrets stay local.
+
+[openai]
+; Your OpenAI API key.
+ApiKey=
+; OpenAI-compatible endpoint. Use the default for OpenAI, or override for Azure OpenAI / proxies.
+Endpoint=https://api.openai.com/v1
+; Default chat completion model.
+Model=gpt-4o-mini
+; Optional organization and project identifiers.
+Organization=
+Project=
+
+; Notification rules: when a Review Board post contains any of TriggerKeywords
+; (matched against summary and description, case-insensitive), an email is sent
+; to Recipients via the SMTP settings below. Separate multiple values with commas.
+[notification]
+TriggerKeywords=
+Recipients=
+
+[smtp]
+Host=
+Port=587
+EnableSsl=true
+Username=
+Password=
+From=
+
+; Microsoft Teams notification (Adaptive Card with @-mentions).
+; WebhookUrl: paste the Power Automate / Teams "Workflows" incoming webhook URL.
+;             https://learn.microsoft.com/microsoftteams/platform/webhooks-and-connectors
+; Mentions  : comma- or semicolon-separated entries. Each entry is either:
+;               "Display Name <user@contoso.com>"   (preferred)
+;               user@contoso.com                    (UPN; the local-part becomes the name)
+;             The Id portion must be a UPN or Entra ID object id of a user
+;             that the connector/flow is allowed to mention.
+; TriggerKeywords (optional): keywords specific to Teams. If empty, the
+;                             keywords from [notification] are used. If both
+;                             are empty, every published review request is
+;                             posted to Teams.
+[teams]
+WebhookUrl=
+Mentions=
+TriggerKeywords=
+
+; Optional review request template used when generating an AI suggestion.
+;
+; You can either:
+;   (a) Point Path to a single template file containing [Title], [Description],
+;       and [Test] sections (the legacy layout). UNC paths such as
+;       \\server\share\review-template.txt are supported.
+;   (b) Provide one txt file per section using TitlePath / DescriptionPath /
+;       TestPath. When any of these is set, the per-section files take
+;       precedence over Path. If Path points to a directory, it is used as the
+;       base directory for relative TitlePath / DescriptionPath / TestPath.
+;
+; Examples:
+;   Path=\\fileserver\templates\review-template.txt
+;   TitlePath=\\fileserver\templates\title.txt
+;   DescriptionPath=\\fileserver\templates\description.txt
+;   TestPath=\\fileserver\templates\test.txt
+[template]
+Path=
+TitlePath=
+DescriptionPath=
+TestPath=
+
+; Review Board login information used when posting a review request.
+; Leave any value empty to be prompted in the Post-to-Review-Board dialog.
+; Prefer ApiToken (recommended) over Password.
+[reviewboard]
+ServerUrl=
+Username=
+ApiToken=
+;Password=
+;UseApiToken=true
+Repository=
+; Optional default reviewers assigned to every posted review request.
+; Comma-, semicolon-, or pipe-separated. Use the exact group/user names
+; configured on the Review Board server. Both lists can be edited in the
+; Post-to-Review-Board dialog before submitting.
+;   TargetGroups=backend-team,qa
+;   TargetPeople=alice,bob
+TargetGroups=
+TargetPeople=
